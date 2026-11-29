@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel Split Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Local spreadsheet automation</p>
+          <h1>Excel Split Studio</h1>
+          <p class="subtitle">Upload a workbook, describe your rules in plain English, and download a ZIP of separate spreadsheets. Nothing leaves your browser.</p>
+        </div>
+        <div class="privacy-pill">Runs offline / local files only</div>
+      </header>
+
+      <main class="layout">
+        <section class="card upload-card">
+          <div class="card-head">
+            <span class="step">1</span>
+            <div>
+              <h2>Load your database</h2>
+              <p>XLSX, XLS, or CSV</p>
+            </div>
+          </div>
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Choose or drop a spreadsheet">
+            <div class="drop-icon">+</div>
+            <strong>Drop a spreadsheet here</strong>
+            <span>or click to browse files</span>
+            <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.ods" hidden />
+          </div>
+          <div class="file-row" id="fileRow" hidden>
+            <span class="file-dot"></span>
+            <span id="fileName"></span>
+          </div>
+          <div class="controls" id="sheetControls" hidden>
+            <label>
+              Sheet
+              <select id="sheetSelect"></select>
+            </label>
+            <label>
+              Header row
+              <input id="headerRow" type="number" min="1" value="1" />
+            </label>
+          </div>
+          <div class="meta-row" id="metaRow" hidden>
+            <span id="rowCount"></span>
+            <span id="columnCount"></span>
+          </div>
+          <div class="column-list" id="columnList"></div>
+        </section>
+
+        <section class="card criteria-card">
+          <div class="card-head">
+            <span class="step">2</span>
+            <div>
+              <h2>Describe your criteria</h2>
+              <p>The local interpreter converts this into filters and split rules</p>
+            </div>
+          </div>
+          <div class="examples" id="examples">
+            <button class="example" type="button" data-example="Split by Region">Split by a column</button>
+            <button class="example" type="button" data-example="Split by Region and Status where Amount > 1000">Split + filter</button>
+            <button class="example" type="button" data-example="One sheet per Manager, exclude rows where Status = Cancelled, include rows where Score between 60 and 100">Advanced rules</button>
+            <button class="example" type="button" data-example="Split by Department where Name contains ann and Date after 2024-01-01">Text + date</button>
+          </div>
+          <textarea id="criteriaInput" rows="5" placeholder="Example: Split by Region and Status where Amount > 1000 and Status is not Cancelled"></textarea>
+          <button class="primary-btn" id="interpretBtn" type="button">Interpret criteria</button>
+          <div class="plan" id="planBox">
+            <p class="muted" id="planPlaceholder">Your interpreted rules will appear here.</p>
+            <div id="planContent" hidden>
+              <p class="plan-summary" id="planSummary"></p>
+              <div class="plan-section">
+                <span class="label">Separate files for each</span>
+                <div class="chips" id="groupChips"></div>
+              </div>
+              <div class="plan-section">
+                <span class="label">Row rules</span>
+                <ul id="filterList"></ul>
+              </div>
+            </div>
+            <ul class="errors" id="errorList"></ul>
+          </div>
+        </section>
+
+        <section class="card preview-card">
+          <div class="card-head">
+            <span class="step">3</span>
+            <div>
+              <h2>Preview and export</h2>
+              <p>Check the matching rows before downloading</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="previewWrap">
+            <p class="muted" id="previewPlaceholder">Load a workbook to preview its rows.</p>
+            <table id="previewTable" hidden></table>
+          </div>
+          <div class="group-summary" id="groupSummary" hidden>
+            <div class="group-summary-head">
+              <span class="label">Planned files</span>
+              <span id="groupCount"></span>
+            </div>
+            <div class="table-wrap small">
+              <table id="groupTable"></table>
+            </div>
+          </div>
+          <div class="export-row">
+            <button class="primary-btn export-btn" id="exportBtn" type="button" disabled>Download split workbooks</button>
+            <span class="status" id="status"></span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/jszip.min.js"></script>
+    <script src="criteria.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
